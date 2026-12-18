@@ -1,63 +1,219 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Contact</title>
+
     <link rel="stylesheet" href="portfolio.css">
+
     <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-    <div class="custom-cursor"></div> 
-     <nav>
-      <div class="nav-links">
-        <a href="index.html" class="contact-btn">go to home</a>
-     </div>
+    <div class="custom-cursor"></div>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html" class="contact-btn">go to home</a>
+        </div>
     </nav>
 
     <div class="contact-section">
+
         <div class="contact-inner">
+
             <div class="contact-info">
+
                 <h2>Let's Work Together</h2>
+
                 <p>
-                    Interested in collaborating on modern web applications, AI systems, or
-                    professional software solutions? Use the contact cards to reach me directly.
+                    Interested in collaborating on modern web applications,
+                    AI systems, or professional software solutions?
+                    Use the contact form to send me a message directly.
                 </p>
+
+                <div class="contact-cards">
+
+                    <div class="contact-card">
+                        <a href="mailto:email-asifsaed635@gmail.com" class="contact-link">
+                            <i class="fa-solid fa-envelope"></i>
+                            Visit my @email
+                        </a>
+                    </div>
+
+                    <div class="contact-card">
+                        <a href="https://github.com/Syedasif689"
+                           target="_blank" rel="noopener"
+                           class="contact-link">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+                    </div>
+
+                    <div class="contact-card">
+                        <a href="https://www.linkedin.com/in/syed-asif-a68a85291/"
+                           target="_blank" rel="noopener"
+                           class="contact-link">
+                            <i class="fa-brands fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                    </div>
+
+                    <div class="contact-card">
+                        <a href="tel:+918125814157" class="contact-link">
+                            <i class="fa-solid fa-phone"></i>
+                            +91 8125814157
+                        </a>
+                    </div>
+
+                </div>
+
             </div>
-            <div class="contact-cards">
-                <div class="contact-card">
-                    <a href="mailto:email-asifsaed635@gmail.com" class="contact-link"><i class="fa-solid fa-envelope"></i>  Visit my @email</a>
-                </div>
-                <div class="contact-card">
-                    <a href="https://github.com/Syedasif689" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-github"></i> GitHub</a>
-                </div>
-                <div class="contact-card">
-                    <a href="https://www.linkedin.com/in/syed-asif-a68a85291/" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                </div>
-                <div class="contact-card">
-                    <a href="tel:+918125814157" class="contact-link"><i class="fa-solid fa-phone"></i> +91 8125814157</a>
-                </div>
+
+
+            <!-- CONTACT MESSAGE FORM -->
+
+            <div class="contact-form-container">
+
+                <h2>Send Me a Message</h2>
+
+                <form id="contactForm">
+
+                    <input
+                        type="text"
+                        name="from_name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        name="from_email"
+                        placeholder="Your Email"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <textarea
+                        name="message"
+                        placeholder="Write your message..."
+                        rows="6"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Send Message
+                    </button>
+
+                    <p id="formStatus"></p>
+
+                </form>
+
             </div>
+
         </div>
+
     </div>
-<script>    
-const cursor = document.querySelector('.custom-cursor');
 
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
 
-document.addEventListener('mouseleave', () => {
-    cursor.classList.add('is-hidden');
-});
+    <!-- EMAILJS LIBRARY -->
 
-document.addEventListener('mouseenter', () => {
-    cursor.classList.remove('is-hidden');
-});
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+
+
+    <!-- CUSTOM CURSOR + EMAILJS -->
+
+    <script>
+
+        // CUSTOM CURSOR
+
+        const cursor = document.querySelector('.custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.classList.add('is-hidden');
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursor.classList.remove('is-hidden');
+        });
+
+
+        // EMAILJS INITIALIZATION
+
+        emailjs.init({
+            publicKey: "YOUR_PUBLIC_KEY"
+        });
+
+
+        // CONTACT FORM SUBMISSION
+
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const sendBtn = document.getElementById("sendBtn");
+            const status = document.getElementById("formStatus");
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = "Sending...";
+
+            status.innerText = "";
+
+            emailjs.sendForm(
+                "service_c8qxjqr",
+                "template_5kdp7h8",
+                this
+            )
+
+            .then(() => {
+
+                status.style.color = "#22c55e";
+                status.innerText = "Message sent successfully!";
+
+                contactForm.reset();
+
+            })
+
+            .catch((error) => {
+
+                console.error("EmailJS Error:", error);
+
+                status.style.color = "#ef4444";
+                status.innerText = "Failed to send message. Please try again.";
+
+            })
+
+            .finally(() => {
+
+                sendBtn.disabled = false;
+
+                sendBtn.innerHTML =
+                    '<i class="fa-solid fa-paper-plane"></i> Send Message';
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>
